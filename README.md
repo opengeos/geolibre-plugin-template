@@ -186,11 +186,16 @@ does not provide them.
 | `unregisterTemporalLayer`       | no       | Drop a temporal adapter                                 |
 | `setUrlParameters`              | no       | Write this plugin's query parameters to the address bar |
 
-This is the subset of GeoLibre's plugin API most plugins need; the
-authoritative and complete contract is GeoLibre's
+The table lists the members most plugins need. `host-api.ts` types the whole
+plugin API as of GeoLibre v3.12.0 (layers and services, selection and edit
+sessions, files and downloads, credentials and OAuth, file handlers, menu
+contributions, panel docks, translations, map CRS, and the other rendering
+engines); the authoritative reference is GeoLibre's
 [Plugin API docs](https://github.com/opengeos/GeoLibre/blob/main/docs/plugin-api.md).
-Members a host build added after this template are simply absent from the
-types, not unavailable: declare them locally if you need them.
+Types owned by other packages (GeoJSON, MapLibre, deck.gl, Zarr) are `unknown`
+or structural here so the contract stays dependency-free: cast them to the
+package's own types. Members a host build added after this template are simply
+absent from the types, not unavailable: declare them locally if you need them.
 
 ### Shared libraries: use the host's copy
 
